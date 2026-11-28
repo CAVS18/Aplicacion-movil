@@ -66,3 +66,16 @@ Usuarios que priorizan la privacidad offline-first: Personas que prefieren que s
 ## 3. DISEÑO DE INTERFAZ: BOCETOS Y PROTOTIPOS DE PANTALLAS 
 
 La interfaz sigue los lineamientos de Material Design 3 de Flutter, priorizando una jerarquía visual clara, contrastes altos para lectura en exteriores y formularios de captura rápida con menos de cuatro toques por gasto. A continuación se presentan los prototipos estructurales (wireframes) de las tres vistas principales:
+![alt text](image.png)
+
+Pantalla 1 — HomeScreen (Lista de Viajes): Muestra las tarjetas de cada viaje registrado con su presupuesto total, monto acumulado gastado y barra de progreso visual. Incluye un botón flotante (+ Nuevo Viaje). 
+
+Pantalla 2 — TripDetailScreen (Detalle del Viaje): Presenta el resumen financiero consolidado en la moneda base del viaje, la tasa de cambio vigente consultada en fastFOREX y el listado cronológico de gastos filtrados por viaje. 
+
+Pantalla 3 — ExpenseFormScreen (Formulario de Registro de Gasto): Permite ingresar concepto, monto, moneda del gasto (ej. EUR) y categoría, mostrando un recuadro de previsualización con el valor convertido a la moneda base (ej. USD) antes de guardar en el archivo JSON. 
+
+## 4. FLUJO ENTRE PANTALLAS Y TRANSFERENCIA DE DATOS 
+
+La navegación entre pantallas se gestiona mediante la pila nativa Navigator 2.0 / Navigator.push de Flutter, pasando instancias tipadas de los modelos de dominio (Trip y Expense) como argumentos de ruta y retornando objetos actualizados al desapilar (Navigator.pop) para refrescar el estado y escribir los cambios en el archivo JSON
+
+![alt text](imagenes/readme/readme/dwaf.PNG)
